@@ -23,7 +23,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .tam{display:flex;gap:.5rem;margin-top:.9rem}.tam button{flex:1;height:2.9rem;border-radius:.7rem;background:#1f5359}.tam [aria-pressed=true]{background:var(--txt);color:#0d2a2e}
 .texto{padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
 .texto h2{margin-top:1.2rem}.num{color:var(--rol);font-weight:700;margin:.9rem 0 .2rem}
-.mini{margin:-20px -20px 0;height:34dvh;overflow:hidden}.mini svg{height:100%;width:100%;object-fit:cover}.mini svg{min-width:calc(34dvh*1.4);margin-left:50%;transform:translateX(-50%)}
+.mini{margin:-20px -20px 0;height:34dvh;overflow:hidden}.mini svg{height:100%;width:100%;object-fit:cover}.mini svg{min-width:calc(34dvh*1.5);margin-left:50%;transform:translateX(-50%)}
 .alta{height:auto}.alta svg{height:auto;min-width:0;margin:0;transform:none}
 .rol{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;background:var(--fondo2);border-radius:1rem;padding:1rem;margin-top:.9rem;font-weight:400;line-height:1.35}
 .rol svg{width:4.6rem;flex:none}.rol b{display:block;font:600 1.9rem/1 Grenze,serif;color:var(--rol);margin-bottom:.25rem}.r-a{--rol:#ff8a5c;--sobre:#2a0f06}
@@ -34,7 +34,7 @@ header{display:flex;align-items:center;gap:.6rem;padding:max(8px,env(safe-area-i
 #menu{width:2.6rem;height:2.6rem;padding:.45rem;border-radius:.6rem;background:var(--fondo2);flex:none}
 .visor{position:relative;flex:1;min-height:0;background:#071a1d}
 .panel{height:100%;overflow:auto hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.panel::-webkit-scrollbar{display:none}
-.lienzo{position:relative;height:100%;aspect-ratio:1.4;margin:auto}.lienzo>svg{height:100%;width:100%}
+.lienzo{position:relative;height:100%;aspect-ratio:1.5;margin:auto}.lienzo>svg{height:100%;width:100%}
 .punto,.gato{position:absolute}
 .punto i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(#fff 0 22%,#ffffff66 24% 38%,#ffffff26 40% 68%,#0000 70%);animation:late 2.2s infinite}
 .punto.reto i{width:64px;height:64px;margin:-32px;background:radial-gradient(#fff 0 20%,var(--rol) 22% 42%,#0006 44% 52%,#ffffff40 54% 68%,#0000 70%)}
@@ -70,5 +70,7 @@ dialog::backdrop{background:#041214d9}
 .quien{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.quien button{padding:.5rem}.quien svg{height:6rem}#w [aria-pressed=true]:not(.luces *){background:var(--rol);color:var(--sobre)}
 .llama{animation:llama 1.7s infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes llama{30%{transform:scale(.93,1.08)}60%{transform:scale(1.05,.94)}}
 .lluvia{animation:llueve .8s linear infinite}@keyframes llueve{from{transform:translate(8px,-46px)}to{transform:translate(-8px,46px)}}
+.vela{animation:vela 2.6s infinite}@keyframes vela{20%{opacity:.75}45%{opacity:1}60%{opacity:.6}80%{opacity:.95}}
 .rayo{opacity:0;animation:rayo 9s infinite}@keyframes rayo{0%,91%,94%,100%{opacity:0}92%,96%{opacity:.95}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.gente svg,.quien svg{border-radius:.6rem}

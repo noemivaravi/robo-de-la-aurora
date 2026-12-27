@@ -59,9 +59,10 @@ function abreObj(o) {
   S.visto[S.cap + o.id] = 1; guarda(); $(`[data-obj="${o.id}"]`)?.classList.add('visto');
   if (S.res[o.id]) return abrePremio(o, false);
   const t = o.d2 && S.res.b4 ? o.d2 : o.t;
-  abre(`<h2>${o.n}</h2>${o.d ? `<div class="dibujo">${o.d()}</div>` : ''}<div class="${o.cita ? 'papel' : ''}">${parrafos(t)}</div><div id="w"></div>`, o.n + '. ' + t);
+  abre(`<h2>${o.n}</h2>${o.d ? `<div class="dibujo">${o.d()}</div>` : o.reto || o.cita ? '' : `<div class="dibujo">${detalle(lamina(), o.z)}</div>`}<div class="${o.cita ? 'papel' : ''}">${parrafos(t)}</div><div id="w"></div>`, o.n + '. ' + t);
   if (o.w) W[o.w]($('#w'), o);
 }
+const lamina = () => { const e = cap().escena; return e === 'campanario' && S.res.b4 ? 'luz' : e; };
 function abrePremio(o, nuevoP = true) {
   const p = o.premio; if (!p) return;
   abre(`<p class="num">${nuevoP ? 'Prueba nueva' : 'Reto resuelto'}</p><h2>${p.n}</h2>${parrafos(p.t)}<p class="nota">Está apuntada en tu cuaderno. Cuéntasela a ${otro()}.</p>${S.cap < 4 ? '<button class="b1" data-ir="sello">Ver mi sello</button>' : ''}`, p.n + '. ' + p.t);
@@ -75,7 +76,7 @@ function falla(el, msg) { Son.mal(); navigator.vibrate?.(120); let a = $('.aviso
 
 function hCuaderno() {
   const e = CASO[S.rol].flatMap(c => c.obj).filter(o => S.cuaderno.includes(o.id));
-  abre(`<h2>Cuaderno de ${CASO.roles[S.rol].n}</h2>${e.length ? `<ul class="lista">${e.map(o => `<li><b>${o.premio.n}</b>${o.premio.corto}</li>`).join('')}</ul>` : '<p>Aún no hay pruebas. Aparecerán aquí cuando resuelvas tus retos.</p>'}<h3>Con llave esta noche</h3><ul class="gente">${SOSP.map(s => `<li><svg viewBox="-90 -120 180 200" aria-hidden="true">${busto(s)}</svg><span><b>${s.n}</b>${s.o}</span></li>`).join('')}</ul>`);
+  abre(`<h2>Cuaderno de ${CASO.roles[S.rol].n}</h2>${e.length ? `<ul class="lista">${e.map(o => `<li><b>${o.premio.n}</b>${o.premio.corto}</li>`).join('')}</ul>` : '<p>Aún no hay pruebas. Aparecerán aquí cuando resuelvas tus retos.</p>'}<h3>Con llave esta noche</h3><ul class="gente">${SOSP.map(s => `<li>${retrato(s)}<span><b>${s.n}</b>${s.o}</span></li>`).join('')}</ul>`);
 }
 function hAyuda() {
   const o = reto(), n = S.ayudas[o.id] || 0;
@@ -107,12 +108,12 @@ function secuencia(el, o, sol, botones, pinta, msg, alPulsar) {
 const COL = { azul: ['#2f7fd0', 'Azul'], rojo: ['#e2492f', 'Rojo'], verde: ['#2f9e5b', 'Verde'], amarillo: ['#f2c230', 'Amarillo'] };
 const W = {
   ruedas(el, o) {
-    const v = [0, 0, 0, 0]; el.innerHTML = `<div class="ruedas">${o.dib.map((n, i) => `<div><svg viewBox="-72 -72 144 146" role="img" aria-label="${NOM[n]}">${medallon(n, 0, 0)}</svg><button data-i="${i}" data-d="1" aria-label="Subir ${NOM[n]}">${flecha(0)}</button><output>0</output><button data-i="${i}" data-d="9" aria-label="Bajar ${NOM[n]}">${flecha(180)}</button></div>`).join('')}</div><button class="b1" data-ok>Abrir</button>`;
+    const v = [0, 0, 0, 0]; el.innerHTML = `<div class="ruedas">${o.dib.map((n, i) => `<div><div role="img" aria-label="${NOM[n]}">${medallon(i)}</div><button data-i="${i}" data-d="1" aria-label="Subir ${NOM[n]}">${flecha(0)}</button><output>0</output><button data-i="${i}" data-d="9" aria-label="Bajar ${NOM[n]}">${flecha(180)}</button></div>`).join('')}</div><button class="b1" data-ok>Abrir</button>`;
     el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('ok' in b.dataset) return compara(v, o.sol) ? resuelve(o) : falla(el, 'No se abre. Revisad los números.'); Son.clic(); v[b.dataset.i] = (v[b.dataset.i] + +b.dataset.d) % 10; $$('output', el)[b.dataset.i].textContent = v[b.dataset.i]; };
   },
   cuerdas(el, o) { secuencia(el, o, o.sol, `<div class="cuatro">${Object.entries({ azul: 0, rojo: 0, verde: 0, amarillo: 0 }).map(([k]) => `<button data-v="${k}" style="background:${COL[k][0]};color:${k === 'amarillo' || k === 'verde' || k === 'rojo' ? '#101a1a' : '#fff'}">${COL[k][1]}</button>`).join('')}</div>`, k => `<i style="background:${COL[k][0]}"></i>`, 'Las cuerdas vuelven a subir. Ese no es el orden.'); },
   flechas(el, o) { secuencia(el, o, [...o.sol], `<div class="cruz">${Object.entries(DIR).map(([k, [g, n]]) => `<button data-v="${k}" class="d${k}" aria-label="${n}">${flecha(g)}</button>`).join('')}</div>`, k => flecha(DIR[k][0]), 'El candado no cede. Repasad la ronda.'); },
-  tarros(el, o) { secuencia(el, o, o.sol, `<div class="frascos">${Object.entries(TARROS).map(([k, [n, c, d]]) => `<button data-v="${k}"><svg viewBox="-55 -92 110 146" aria-hidden="true">${tarro(c)}</svg><span><b>${n}</b>${d}</span></button>`).join('')}</div>`, k => `<svg viewBox="-55 -92 110 146">${tarro(TARROS[k][1])}</svg>`, 'La hoja sigue en blanco. Esa mezcla no es.'); },
+  tarros(el, o) { secuencia(el, o, o.sol, `<div class="frascos">${Object.entries(TARROS).map(([k, [n, c, d]]) => `<button data-v="${k}">${tarro(k)}<span><b>${n}</b>${d}</span></button>`).join('')}</div>`, k => `${tarro(k)}`, 'La hoja sigue en blanco. Esa mezcla no es.'); },
   organo(el, o) { secuencia(el, o, o.sol, `<div class="teclas">${NOTAS.map((n, i) => `<button data-v="${i}">${n}</button>`).join('')}</div>`, k => `<em>${NOTAS[k].replace(' alto', '')}</em>`, 'El cajón no se mueve. Prueba otra vez la melodía.', k => Son.organo(+k)); },
   hora(el, o) {
     let h = 20, m = 0; const dos = n => String(n).padStart(2, '0');
@@ -130,12 +131,12 @@ const W = {
     el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('ok' in b.dataset) return s() === o.sol ? resuelve(o) : falla(el, 'Salta una chispa y se apaga. La suma no es esa.'); Son.clic(); const i = b.dataset.i; v[i] ^= 1; b.setAttribute('aria-pressed', !!v[i]); $('output', el).textContent = s(); };
   },
   campanas(el) {
-    el.innerHTML = `<div class="cuatro camp">${CAMPANAS.map((n, i) => `<button data-c="${i}"><svg viewBox="-105 -130 210 266" aria-hidden="true">${campanaG(0, 0, 1)}</svg><b>${n}</b></button>`).join('')}</div><p class="eco" role="status">Aún no has tocado ninguna.</p>`;
+    el.innerHTML = `<div class="cuatro camp">${CAMPANAS.map((n, i) => `<button data-c="${i}">${campanaG(i)}<b>${n}</b></button>`).join('')}</div><p class="eco" role="status">Aún no has tocado ninguna.</p>`;
     el.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const i = +b.dataset.c; Son.campana(i); b.classList.remove('dong'); void b.offsetWidth; b.classList.add('dong'); $('.eco', el).textContent = i === 2 ? 'Telma hace «toc». Suena apagada, como si algo la tapara por dentro.' : `${CAMPANAS[i]} hace «dooong». Suena limpia y larga.`; };
   },
   fichas(el) { el.innerHTML = `<ul class="fichas">${SOSP.map(s => `<li><b>${s.n}</b><span>${s.o}</span><span>Usa gafas: <strong>${s.g.toLowerCase()}</strong></span><span>Ha trabajado esta semana: <strong>${s.s.toLowerCase()}</strong></span></li>`).join('')}</ul>`; },
   acusar(el, o) {
-    let q = null, c = null; el.innerHTML = `<h3>¿Quién fue?</h3><div class="quien">${SOSP.map(s => `<button data-q="${s.id}" aria-pressed="false"><svg viewBox="-90 -120 180 200" aria-hidden="true">${busto(s)}</svg><b>${s.n}</b></button>`).join('')}</div><h3>¿En qué campana está?</h3><div class="cuatro">${CAMPANAS.map((n, i) => `<button data-c="${i}" aria-pressed="false">${n}</button>`).join('')}</div><button class="b1" data-ok>Acusar</button>`;
+    let q = null, c = null; el.innerHTML = `<h3>¿Quién fue?</h3><div class="quien">${SOSP.map(s => `<button data-q="${s.id}" aria-pressed="false">${retrato(s)}<b>${s.n}</b></button>`).join('')}</div><h3>¿En qué campana está?</h3><div class="cuatro">${CAMPANAS.map((n, i) => `<button data-c="${i}" aria-pressed="false">${n}</button>`).join('')}</div><button class="b1" data-ok>Acusar</button>`;
     el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('ok' in b.dataset) { if (!q || c === null) return falla(el, 'Elegid una persona y una campana.'); if (q !== 'hugo') return falla(el, 'Esa persona no encaja con todas las pruebas. Repasad los dos cuadernos.'); if (c !== 2) return falla(el, 'La persona encaja, pero en esa campana no hay nada.'); return resuelve(o); } Son.clic(); const k = b.dataset.q ? 'q' : 'c'; if (k === 'q') q = b.dataset.q; else c = +b.dataset.c; $$(`[data-${k}]`, el).forEach(x => x.setAttribute('aria-pressed', x === b)); };
   }
 };
@@ -155,7 +156,7 @@ document.addEventListener('click', e => {
   else if (d.tam) { P.tam = +d.tam; ajusta(); guarda(); $$('[data-tam]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tam === d.tam)); }
   else if (d.obj) { Son.clic(); abreObj(cap().obj.find(o => o.id === d.obj)); }
   else if (d.mueve) { const p = $('.panel'); p.scrollBy({ left: d.mueve * p.clientWidth * .7, behavior: 'smooth' }); }
-  else if ('gato' in d) { const n = S.gatos.includes(S.cap); if (!n) { S.gatos.push(S.cap); guarda(); Son.nota(740, .18, 'triangle', .12); Son.nota(540, .3, 'triangle', .12, .15); } abre(`<h2>${n ? 'Maitines ronronea' : '¡Has encontrado a Maitines!'}</h2><div class="dibujo">${zoom(gato(330, 380, 2.2), 700, 420, '#2f7f7b')}</div><p>El gato del monasterio lo ha visto todo, pero no piensa declarar. Llevas ${S.gatos.length} de 5.</p>`); }
+  else if ('gato' in d) { const n = S.gatos.includes(S.cap); if (!n) { S.gatos.push(S.cap); guarda(); Son.nota(740, .18, 'triangle', .12); Son.nota(540, .3, 'triangle', .12, .15); } abre(`<h2>${n ? 'Maitines ronronea' : '¡Has encontrado a Maitines!'}</h2><div class="dibujo">${gato()}</div><p>El gato del monasterio lo ha visto todo, pero no piensa declarar. Llevas ${S.gatos.length} de 5.</p>`); }
   else if ('cierra' in d) hoja.close();
   else if ('voz' in d) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(leer); u.lang = 'es-ES'; u.rate = .92; const v = speechSynthesis.getVoices().find(x => x.lang.startsWith('es')); if (v) u.voice = v; speechSynthesis.speak(u); }
 });
@@ -165,3 +166,4 @@ setInterval(() => { if (!document.hidden && vista === 'juego' && !S.fin) { S.seg
 document.addEventListener('visibilitychange', () => { guarda(); if (document.hidden) Son.lluvia(false); else if (vista === 'juego') { Son.lluvia(true); try { navigator.wakeLock?.request('screen').catch(() => {}); } catch {} } });
 if (!window.SIN_INSTALAR && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 ajusta(); pPortada();
+for (const n of ['porton', 'torre', 'sala', 'garita', 'scriptorium', 'capilla', 'cripta', 'campanario', 'luz', 'capitular', 'retratos', 'final']) new Image().src = `img/${n}.webp`;

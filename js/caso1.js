@@ -1,11 +1,11 @@
 /* Caso 1: El robo de la Aurora. Todo el texto y las soluciones están aquí. */
 const SOSP = [
-  { id: 'elvira', n: 'Elvira Sanz', o: 'Restauradora', t: 38, m: 'Zurda', g: 'Sí', s: 'Sí', pelo: 'mono', p: '#a9a4a8', c: '#eac3a4', r: '#2f6d72', b: 22 },
-  { id: 'bruno', n: 'Bruno Ochoa', o: 'Vigilante', t: 44, m: 'Zurdo', g: 'No', s: 'Sí', pelo: 'gorra', p: '#2b3d57', c: '#c98f6a', r: '#34507a', b: 14, barba: 1 },
-  { id: 'tomas', n: 'Tomás Rey', o: 'Organista', t: 41, m: 'Zurdo', g: 'Sí', s: 'No, de vacaciones', pelo: 'calvo', p: '#6b5c55', c: '#f0cbb0', r: '#4a3a5c', b: 20 },
-  { id: 'carmen', n: 'Carmen Lledó', o: 'Directora', t: 41, m: 'Diestra', g: 'Sí', s: 'Sí', pelo: 'largo', p: '#3a2320', c: '#e3b08c', r: '#a62f3c', b: 12 },
-  { id: 'hugo', n: 'Hugo Paredes', o: 'Electricista', t: 41, m: 'Zurdo', g: 'Sí', s: 'Sí', pelo: 'corto', p: '#8a4a25', c: '#edc09c', r: '#d07a2c', b: 22 },
-  { id: 'ines', n: 'Inés Vidal', o: 'Guía', t: 41, m: 'Zurda', g: 'No', s: 'Sí', pelo: 'rizo', p: '#1d1518', c: '#8a5a3e', r: '#2f9e5b', b: 24 }
+  { id: 'elvira', n: 'Elvira Sanz', o: 'Restauradora', t: 38, m: 'Zurda', g: 'Sí', s: 'Sí' },
+  { id: 'bruno', n: 'Bruno Ochoa', o: 'Vigilante', t: 44, m: 'Zurdo', g: 'No', s: 'Sí' },
+  { id: 'tomas', n: 'Tomás Rey', o: 'Organista', t: 41, m: 'Zurdo', g: 'Sí', s: 'No, de vacaciones' },
+  { id: 'carmen', n: 'Carmen Lledó', o: 'Directora', t: 41, m: 'Diestra', g: 'Sí', s: 'Sí' },
+  { id: 'hugo', n: 'Hugo Paredes', o: 'Electricista', t: 41, m: 'Zurdo', g: 'Sí', s: 'Sí' },
+  { id: 'ines', n: 'Inés Vidal', o: 'Guía', t: 41, m: 'Zurda', g: 'No', s: 'Sí' }
 ];
 const CAMPANAS = ['Marta', 'Lucía', 'Telma', 'Rosa'];
 const zoom = (c, w = 700, h = 460, f = '#173a3e') => svg(`<rect width="${w}" height="${h}" fill="${f}"/>${c}`, `0 0 ${w} ${h}`);
@@ -43,13 +43,13 @@ const CASO = {
         { id: 'cartel', n: 'Cartel del códice', z: [975, 295, 140, 200], t: 'Códice de la Aurora, siglo XIII. Sus monjes decían que este libro no se pierde: solo se esconde hasta el amanecer.' },
         { id: 'vitrina', n: 'Vitrina rota', z: [530, 380, 350, 200], t: 'El cojín aún tiene la marca del libro. Los cristales han caído hacia fuera, junto al reloj.' }
       ] },
-    { lugar: 'Taller de los copistas', escena: 'scriptorium', x: .7, texto: 'Libros, tinta y olor a limón. Alguien estuvo trabajando aquí esta noche.', gato: [1000, 850, 150, 145],
+    { lugar: 'Taller de los copistas', escena: 'scriptorium', x: .7, texto: 'Libros, tinta y olor a limón. Alguien estuvo trabajando aquí esta noche.', gato: [985, 790, 185, 205],
       obj: [
         { id: 'a3', reto: 1, n: 'Mortero y frascos', z: [780, 505, 540, 135], t: 'En la hoja del escritorio hay algo escrito con tinta invisible. Hace falta la mezcla que la despierta: tres ingredientes, en su orden.', w: 'tarros', sol: ['azul', 'ama', 'negro'],
           pistas: ['Falta la receta. Tu pareja tiene un libro de himnos con algo apuntado.', 'La piedra del cielo es azul. La flor más cara que el oro es una especia. Lo último sale de una chimenea.', 'Lapislázuli, azafrán y hollín, en ese orden.'],
           premio: { id: 'bronce', n: 'La tinta despierta', t: '«La Aurora duerme bajo el bronce que no canta». Es la letra del ladrón: así recordaba su escondite.', corto: 'El códice está «bajo el bronce que no canta».' } },
         { id: 'partitura', n: 'Partitura', z: [930, 160, 400, 215], t: 'Una melodía de seis notas. Al pie pone: «Para el órgano de la capilla».', d: () => zoom(`<g transform="translate(35 60)">${pentagrama(MELODIA, 830)}</g>`, 900, 420) },
-        { id: 'hoja', n: 'Hoja en blanco', z: [465, 540, 240, 110], t: 'Parece vacía, pero huele a limón. Al trasluz se adivinan unas letras.' },
+        { id: 'hoja', n: 'Hoja en blanco', z: [470, 575, 250, 100], t: 'Parece vacía, pero huele a limón. Al trasluz se adivinan unas letras.' },
         { id: 'libros', n: 'Estantería', z: [60, 110, 400, 430], t: 'Trescientos libros y uno del revés: «Cómo hacer un nudo que no se suelte». Lo han leído hace poco.' }
       ] },
     { lugar: 'Cripta', escena: 'cripta', x: .8, texto: 'Bajas las escaleras. Hace frío, y cuatro monjes de piedra vigilan un arco tapiado.', gato: [1260, 825, 135, 145],
@@ -63,7 +63,7 @@ const CASO = {
       ] },
     { lugar: 'Sala capitular', escena: 'capitular', x: .5, texto: 'Seis personas tenían llave esta noche. Tú tienes sus fotos, su talla de bota y la mano que usan. Tu pareja tiene el resto.', gato: [1165, 760, 150, 145],
       obj: [
-        ...SOSP.map((s, i) => ({ id: 's_' + s.id, n: s.n, z: [280 + (i % 3) * 320, 190 + (i / 3 | 0) * 256, 200, 236], t: `${s.o}.\nTalla de bota: ${s.t}.\nEs ${s.m.toLowerCase()}.`, py: 2, d: () => zoom(busto(s, 350, 250, 1.75), 700, 460, '#79a6a2') })),
+        ...SOSP.map((s, i) => ({ id: 's_' + s.id, n: s.n, z: [280 + (i % 3) * 320, 190 + (i / 3 | 0) * 256, 200, 236], t: `${s.o}.\nTalla de bota: ${s.t}.\nEs ${s.m.toLowerCase()}.`, py: 2, d: () => retrato(s, 400) })),
         { id: 'a5', reto: 1, n: 'Hacer la acusación', z: [540, 790, 320, 110], w: 'acusar', t: 'Decidid juntos quién robó el códice y en qué campana está. Después, acusad los dos, cada uno en su móvil.',
           pistas: ['Cada uno tiene dos pruebas sobre el ladrón. Juntadlas y descartad sospechosos de uno en uno.', 'Buscáis a alguien con gafas, que trabaje esta semana, use la mano izquierda y calce un 41. El «bronce que no canta» es una campana que suena apagada.', 'Fue Hugo Paredes, y el códice está bajo la campana Telma.'] }
       ] }
