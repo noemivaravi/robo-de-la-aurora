@@ -1,4 +1,6 @@
-/* Caso 1: El robo de la Aurora. Todo el texto y las soluciones están aquí. */
+/* El robo de la Aurora, para dos. Todo el texto y las soluciones están aquí. */
+const CAMPANAS = ['Marta', 'Lucía', 'Telma', 'Rosa'];
+{
 const SOSP = [
   { id: 'elvira', n: 'Elvira Sanz', o: 'Restauradora', t: 38, m: 'Zurda', g: 'Sí', s: 'Sí' },
   { id: 'bruno', n: 'Bruno Ochoa', o: 'Vigilante', t: 44, m: 'Zurdo', g: 'No', s: 'Sí' },
@@ -7,10 +9,12 @@ const SOSP = [
   { id: 'hugo', n: 'Hugo Paredes', o: 'Electricista', t: 41, m: 'Zurdo', g: 'Sí', s: 'Sí' },
   { id: 'ines', n: 'Inés Vidal', o: 'Guía', t: 41, m: 'Zurda', g: 'No', s: 'Sí' }
 ];
-const CAMPANAS = ['Marta', 'Lucía', 'Telma', 'Rosa'];
-const zoom = (c, w = 700, h = 460, f = '#173a3e') => svg(`<rect width="${w}" height="${h}" fill="${f}"/>${c}`, `0 0 ${w} ${h}`);
 
-const CASO = {
+CASOS.push({
+  id: 'aurora', sosp: SOSP, retratos: 'retratos', portada: () => portada(), cierre: () => codice(), marco: [330, 40, 1206, 500, 'portada'],
+  lema: 'Un caso para dos detectives y dos móviles.',
+  gato: { dib: () => recorte('final', 1150, 680, 386, 290), n: 'Maitines', t: 'El gato del monasterio lo ha visto todo, pero no piensa declarar.', fin: 'Maitines, el gato del monasterio, te nombra ayudante honorífico.', nofin: 'Maitines, el gato del monasterio, se escondía en todas tus escenas.' },
+  acusacion: { quien: 'hugo', donde: 2, sitios: CAMPANAS, pregunta: '¿En qué campana está?', noquien: 'Esa persona no encaja con todas las pruebas. Repasad los dos cuadernos.', nodonde: 'La persona encaja, pero en esa campana no hay nada.' },
   titulo: 'El robo de la Aurora',
   intro: ['Monasterio de San Telmo. Noche de tormenta.', 'El Códice de la Aurora, un libro de ochocientos años, ha desaparecido de su vitrina.', 'Las puertas se cerraron tras el robo. El ladrón y el libro siguen dentro.'],
   roles: {
@@ -114,4 +118,5 @@ const CASO = {
       ] }
   ],
   final: ['Bajo la campana Telma, envuelto en una manta, está el Códice de la Aurora.', 'Hugo Paredes cortó la luz, apagó la alarma y escondió el libro donde nadie mira: dentro de una campana. Sin quererlo, la dejó muda.', 'La tormenta se aleja. Amanece sobre San Telmo y el libro vuelve a su vitrina.']
-};
+});
+}

@@ -5,6 +5,9 @@ const C = {
   luz:'#ffd9a0', llama:'#ff9d4d', papel:'#f3efdc', tinta:'#1b2a2c', rojo:'#e2492f', azul:'#2f7fd0',
   verde:'#2f9e5b', amarillo:'#f2c230', bronce:'#b9824a', bronce2:'#7d5230', bronceL:'#e6b679', mar:'#1c5a60'
 };
+/* Cada caso se apunta en CASOS desde su propio archivo. CASO y SOSP son el caso abierto ahora. */
+const CASOS = [];
+let CASO, SOSP;
 let _n = 0;
 const uid = p => p + (++_n);
 /* Azar con semilla: el dibujo sale siempre igual */
@@ -54,6 +57,7 @@ function plano(x, y, e, texto) {
   }).join('')}${texto ? Object.entries(RUTAS).map(([n, [c, d]], i) => `<path d="M50 ${775 + i * 66}H210" stroke="${c}" stroke-width="15" stroke-linecap="round" stroke-dasharray="${d}"/><text x="250" y="${790 + i * 66}" font-size="50" font-weight="700" font-family="Atkinson,sans-serif" fill="${C.tinta}">${n}</text>`).join('') : ''}</g>`;
 }
 /* Pentagrama: 0 = Re grave, 1 = Mi ... */
+const zoom = (c, w = 700, h = 460, f = '#173a3e') => svg(`<rect width="${w}" height="${h}" fill="${f}"/>${c}`, `0 0 ${w} ${h}`);
 const NOTAS = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do alto'];
 const MELODIA = [1, 3, 5, 4, 2, 1];
 function pentagrama(notas, w, nombres) {
@@ -80,8 +84,7 @@ const medallon = i => recorte('porton', [624, 720, 817, 910][i] - 48, 598, 96, 9
 const campanaG = i => recorte('luz', [198, 430, 727, 923][i] - 118, [318, 345, 312, 345][i] - 118, 236, 236);
 const tarro = k => { const i = ['azul', 'rojo', 'ama', 'verde', 'negro', 'blanco'].indexOf(k); return recorte('scriptorium', [900, 1003, 1105, 1207, 1311, 1412][i] - 50, 535, 100, 145); };
 const cara = s => { const i = SOSP.indexOf(s); return `${(i % 3) * 512} ${(i / 3 | 0) * 512}`; };
-const retrato = (s, h = 512) => svg(pinta1('retratos'), `${cara(s)} 512 ${h}`);
-const gato = () => recorte('final', 1150, 680, 386, 290);
+const retrato = (s, h = 512) => svg(pinta1(CASO.retratos), `${cara(s)} 512 ${h}`);
 const luzViva = (x, y, r) => `<g class="vela">${halo(x, y, r, C.llama, .35)}</g>`;
 const escena = (n, extra = '') => svg(pinta1(n) + `<g transform="scale(1.0971 1.024)">${extra}</g>`, '0 0 1536 1024', 'preserveAspectRatio="xMidYMid slice"');
 

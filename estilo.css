@@ -74,3 +74,19 @@ dialog::backdrop{background:#041214d9}
 .rayo{opacity:0;animation:rayo 9s infinite}@keyframes rayo{0%,91%,94%,100%{opacity:0}92%,96%{opacity:.95}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 .gente svg,.quien svg{border-radius:.6rem}
+/* Inicio con todos los casos */
+.marca{font-size:2.9rem;margin-bottom:.4rem}.r-s{--rol:#ffc861;--sobre:#2b1a00}
+.caso{position:relative;display:block;width:100%;text-align:left;background:var(--fondo2);border-radius:1rem;overflow:hidden;margin-top:.9rem}.caso span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem .8rem;padding:.7rem .9rem .8rem}.caso b{font:600 1.6rem/1.05 Grenze,serif}.caso em{font-style:normal;font-size:.9rem;background:#ffffff1c;border-radius:1em;padding:.2rem .7rem}.caso.nuevo em{background:#ffc861;color:#2b1a00}
+/* Retos para una persona */
+.puzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 -10px}#w .puzle button{border-radius:0;min-height:0;aspect-ratio:1.5;overflow:hidden}#w .puzle [aria-pressed=true]{background:none;outline:5px solid var(--rol);outline-offset:-5px;z-index:1}.puzle svg{height:100%;pointer-events:none}#w .puzle [aria-pressed=true] svg{opacity:.7}.puzle.hecha{gap:0;transition:gap .4s}
+.asientos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:.9rem 0}#w .asientos button{padding:.3rem;background:#071a1d;border:3px solid #0000}#w .asientos [aria-pressed=true]{background:#071a1d;color:inherit;border-color:var(--rol)}.asientos svg,.asientos i{display:block;aspect-ratio:1;border-radius:.4rem}.asientos i{background:#ffffff14}.puesto{opacity:.45}
+.pu,.ra{display:inline-block;height:.7rem;width:.7rem;border-radius:1rem;background:currentColor;margin:0 .16rem;vertical-align:middle}.ra{width:1.9rem}
+.morse{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.morse li{display:flex;align-items:center;gap:.4rem;background:#f3efdc;color:#1b2a2c;border-radius:.6rem;padding:.35rem .6rem}.morse b{font-size:1.4rem;width:1.1em}.morse .pu,.letras .pu{width:.5rem;height:.5rem;margin:0 .08rem}.morse .ra,.letras .ra{width:1.15rem;height:.5rem;margin:0 .08rem}
+.lampara{width:5rem;height:5rem;border-radius:50%;margin:.8rem auto;background:#3a2a12;border:.4rem solid #b9824a}.lampara.on{background:#ffd777;box-shadow:0 0 2.5rem .6rem #ffb347}
+.letras{display:grid;gap:.4rem}#w .letras button{display:flex;align-items:center;gap:1rem;padding:.4rem .9rem}.letras b{font-size:1.4rem}.letras span:empty::after{content:'Tocar para oír';font-weight:400;opacity:.85}
+.teclitas{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}#w .teclitas button{font-size:1.4rem}
+.brazo{transition:transform .5s}.maletas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}#w .maletas button{padding:.4rem .1rem;background:#7a4a26}.maletas b{display:block;font-size:1.5rem}.maletas span{font-size:.82rem;font-weight:400}#w .maletas .l1{background:#ffc861;color:#2b1a00}#w .maletas .l2{background:#5fd6c8;color:#04201f}
+.tubos{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:24rem;margin:auto}#w .tubos button{aspect-ratio:1;background:#071a1d;border-radius:.3rem;overflow:hidden}.tubos svg{transition:transform .2s;pointer-events:none}.tubos path{fill:none;stroke-linejoin:round}.tubos .f{stroke:#0006;stroke-width:44}.tubos .d{stroke:#8a6a4c;stroke-width:32}.tubos .on .d{stroke:#ffb347}.boca{display:flex;align-items:center;gap:.4rem;max-width:24rem;margin:.6rem auto;font-weight:700}.boca svg{width:1.5rem}.boca.fin{justify-content:flex-end}.pita .fin{color:#ffc861}
+.nieve{animation:nieva 7s linear infinite}@keyframes nieva{from{transform:translate(0,-60px)}50%{transform:translate(-18px,0)}to{transform:translate(0,60px)}}
+.quien svg{width:6rem;max-width:100%;margin:auto}
+@media(max-width:400px){[data-tam="2"] .cartela h1{font-size:2.2rem}}
